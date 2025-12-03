@@ -10,12 +10,12 @@ class ProductsController < ApplicationController
       @products = @products.where(category_id: params[:category_id])
     end
 
-    if params[:on_sale].present?
+    if params[:filter] == "on_sale"
       @products = @products.where(is_on_sale: true)
-    end
-
-    if params[:new].present?
+    elsif params[:filter] == "new"
       @products = @products.where("created_at >= ?", 3.days.ago)
+    elsif params[:filter] == "recently_updated"
+      @products = @products.where("updated_at >= ?", 3.days.ago).where.not("created_at >= ?", 3.days.ago)
     end
 
     @products = @products.page(params[:page]).per(10)

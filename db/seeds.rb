@@ -1,4 +1,4 @@
-AdminUser.create!(email: 'admin@example.com', password: 'password', password_confirmation: 'password') if Rails.env.development?
+
 
 # Provinces
 provinces = [
@@ -21,6 +21,14 @@ provinces.each do |province_attrs|
   Province.find_or_create_by!(name: province_attrs[:name]) do |province|
     province.assign_attributes(province_attrs)
   end
+end
+
+User.find_or_create_by!(email: 'admin@example.com') do |user|
+  user.password = 'password'
+  user.password_confirmation = 'password'
+  user.address = '123 Admin St'
+  user.province = Province.first
+  user.admin = true
 end
 
 # Categories
