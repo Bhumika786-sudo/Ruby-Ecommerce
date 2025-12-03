@@ -10,4 +10,33 @@ ActiveAdmin.register Order do
     column :created_at
     actions
   end
+
+  form do |f|
+    f.inputs do
+      f.input :status, as: :select, collection: ["new", "paid", "shipped"]
+    end
+    f.actions
+  end
+
+  show do
+    attributes_table do
+      row :id
+      row :user
+      row :status
+      row :total_price
+      row :gst
+      row :pst
+      row :hst
+      row :stripe_payment_id
+      row :created_at
+    end
+
+    panel "Order Items" do
+      table_for order.order_items do
+        column :product
+        column :quantity
+        column :price
+      end
+    end
+  end
 end

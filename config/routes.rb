@@ -1,11 +1,16 @@
 Rails.application.routes.draw do
-  devise_for :users
+  get 'orders/index'
+  get 'orders/show'
+  devise_for :users, controllers: {
+    registrations: 'users/registrations'
+  }
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
 
   root "products#index"
 
   resources :products, only: [:index, :show]
+  resources :orders, only: [:index, :show]
   
   resource :cart, only: [:show], controller: :cart do
     post :add_item

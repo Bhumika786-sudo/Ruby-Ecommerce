@@ -29,9 +29,15 @@ categories.each do |name|
   Category.find_or_create_by!(name: name)
 end
 
+# Tags
+tags = ['Best Seller', 'New Arrival', 'Eco-friendly', 'Limited Edition']
+tags.each do |name|
+  Tag.find_or_create_by!(name: name)
+end
+
 # Products
 100.times do
-  Product.create!(
+  product = Product.create!(
     title: Faker::Commerce.product_name,
     description: Faker::Lorem.paragraph,
     price: Faker::Commerce.price(range: 10..1000.0),
@@ -39,6 +45,9 @@ end
     category: Category.all.sample,
     is_on_sale: [true, false].sample
   )
+  
+  # Assign random tags
+  product.tags << Tag.all.sample(rand(0..2))
 end
 
 # Pages

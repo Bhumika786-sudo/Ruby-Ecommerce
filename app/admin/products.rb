@@ -1,5 +1,5 @@
 ActiveAdmin.register Product do
-  permit_params :title, :description, :price, :stock_quantity, :is_on_sale, :category_id, :image
+  permit_params :title, :description, :price, :stock_quantity, :is_on_sale, :category_id, :image, tag_ids: []
 
   form do |f|
     f.inputs do
@@ -9,6 +9,7 @@ ActiveAdmin.register Product do
       f.input :price
       f.input :stock_quantity
       f.input :is_on_sale
+      f.input :tags, as: :check_boxes
       f.input :image, as: :file
     end
     f.actions
@@ -22,6 +23,7 @@ ActiveAdmin.register Product do
       row :stock_quantity
       row :is_on_sale
       row :category
+      row :tags
       row :image do |ad|
         image_tag url_for(ad.image) if ad.image.attached?
       end

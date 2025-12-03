@@ -1,0 +1,104 @@
+<div class="bg-white">
+  <div class="max-w-3xl mx-auto px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="max-w-xl">
+      <h1 class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Thank you!</h1>
+      <p class="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">It's on the way!</p>
+      <p class="mt-2 text-base text-gray-500">Your order #<%= @order.id %> has processed and will be with you soon.</p>
+
+      <dl class="mt-12 text-sm font-medium">
+        <dt class="text-gray-900">Tracking number</dt>
+        <dd class="text-indigo-600 mt-2">51547878755545848512</dd>
+      </dl>
+    </div>
+
+    <div class="mt-10 border-t border-gray-200">
+      <h2 class="sr-only">Your order</h2>
+
+      <h3 class="sr-only">Items</h3>
+      <% @order.order_items.each do |item| %>
+        <div class="py-10 border-b border-gray-200 flex space-x-6">
+          <% if item.product.image.attached? %>
+            <%= image_tag item.product.image, class: "flex-none w-20 h-20 object-center object-cover bg-gray-100 rounded-lg sm:w-40 sm:h-40" %>
+          <% else %>
+            <div class="flex-none w-20 h-20 bg-gray-100 rounded-lg sm:w-40 sm:h-40 flex items-center justify-center text-gray-400">No Image</div>
+          <% end %>
+          <div class="flex-auto flex flex-col">
+            <div>
+              <h4 class="font-medium text-gray-900">
+                <%= link_to item.product.title, product_path(item.product) %>
+              </h4>
+              <p class="mt-2 text-sm text-gray-600"><%= item.product.description.truncate(100) %></p>
+            </div>
+            <div class="mt-6 flex-1 flex items-end">
+              <dl class="flex text-sm divide-x divide-gray-200 space-x-4 sm:space-x-6">
+                <div class="flex">
+                  <dt class="font-medium text-gray-900">Quantity</dt>
+                  <dd class="ml-2 text-gray-700"><%= item.quantity %></dd>
+                </div>
+                <div class="flex pl-4 sm:pl-6">
+                  <dt class="font-medium text-gray-900">Price</dt>
+                  <dd class="ml-2 text-gray-700"><%= number_to_currency(item.price) %></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="sm:ml-40 sm:pl-6">
+        <dl class="grid grid-cols-2 gap-x-6 text-sm py-10">
+          <div>
+            <dt class="font-medium text-gray-900">Shipping address</dt>
+            <dd class="mt-2 text-gray-700">
+              <address class="not-italic">
+                <span class="block"><%= @order.user.address %></span>
+                <span class="block"><%= @order.user.province.name %></span>
+              </address>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-medium text-gray-900">Payment Information</dt>
+            <dd class="mt-2 text-gray-700">
+              <p>Credit Card</p>
+              <p>Visa</p>
+              <p>**** 4242</p>
+            </dd>
+          </div>
+        </dl>
+
+        <dl class="space-y-6 border-t border-gray-200 pt-10 text-sm">
+          <div class="flex justify-between">
+            <dt class="font-medium text-gray-900">Subtotal</dt>
+            <dd class="text-gray-700"><%= number_to_currency(@order.total_price - (@order.gst + @order.pst + @order.hst)) %></dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="flex font-medium text-gray-900">
+              GST
+            </dt>
+            <dd class="text-gray-700"><%= number_to_currency(@order.gst) %></dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="flex font-medium text-gray-900">
+              PST
+            </dt>
+            <dd class="text-gray-700"><%= number_to_currency(@order.pst) %></dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="flex font-medium text-gray-900">
+              HST
+            </dt>
+            <dd class="text-gray-700"><%= number_to_currency(@order.hst) %></dd>
+          </div>
+          <div class="flex justify-between border-t border-gray-200 pt-6">
+            <dt class="text-base font-medium text-gray-900">Total</dt>
+            <dd class="text-base font-medium text-gray-900"><%= number_to_currency(@order.total_price) %></dd>
+          </div>
+        </dl>
+
+        <div class="border-t border-gray-200 py-6 text-right">
+          <%= link_to "Continue Shopping", root_path, class: "text-indigo-600 hover:text-indigo-500 font-medium" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
