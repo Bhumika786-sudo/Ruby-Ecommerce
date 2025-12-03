@@ -1,0 +1,46 @@
+<nav class="bg-white shadow-lg">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between h-16">
+      <div class="flex">
+        <div class="flex-shrink-0 flex items-center">
+          <%= link_to "RubyStore", root_path, class: "text-xl font-bold text-gray-800" %>
+        </div>
+        <div class="hidden md:ml-6 md:flex md:space-x-8">
+          <%= link_to "Home", root_path, class: "inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-900" %>
+          
+          <div class="relative group inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-500 hover:text-gray-900 cursor-pointer">
+            <span>Categories</span>
+            <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden group-hover:block z-50 top-full">
+              <% Category.all.each do |category| %>
+                <%= link_to category.name, products_path(category_id: category.id), class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" %>
+              <% end %>
+            </div>
+          </div>
+
+          <% Page.all.each do |page| %>
+            <%= link_to page.title, page_path(page.permalink), class: "inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-500 hover:text-gray-900" %>
+          <% end %>
+        </div>
+      </div>
+      <div class="flex items-center">
+        <%= link_to cart_path, class: "p-2 text-gray-400 hover:text-gray-500 flex items-center" do %>
+          <span class="sr-only">View cart</span>
+          <!-- Heroicon cart -->
+          <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <% if session[:cart].present? && session[:cart].values.sum > 0 %>
+            <span class="ml-1 text-sm font-medium text-indigo-600"><%= session[:cart].values.sum %></span>
+          <% end %>
+        <% end %>
+
+        <% if user_signed_in? %>
+          <%= link_to "Logout", destroy_user_session_path, data: { turbo_method: :delete }, class: "ml-4 text-sm font-medium text-gray-500 hover:text-gray-900" %>
+        <% else %>
+          <%= link_to "Login", new_user_session_path, class: "ml-4 text-sm font-medium text-gray-500 hover:text-gray-900" %>
+          <%= link_to "Register", new_user_registration_path, class: "ml-4 text-sm font-medium text-indigo-600 hover:text-indigo-500" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>

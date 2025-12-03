@@ -1,0 +1,49 @@
+<div class="bg-white">
+  <div class="max-w-2xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:max-w-7xl lg:px-8">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-extrabold tracking-tight text-gray-900">Products</h2>
+      
+      <div class="flex space-x-4">
+        <%= form_with url: products_path, method: :get, class: "flex" do |f| %>
+          <%= f.text_field :search, value: params[:search], placeholder: "Search products...", class: "rounded-l-md border-gray-300 focus:ring-indigo-500 focus:border-indigo-500" %>
+          <%= f.select :category_id, options_from_collection_for_select(@categories, :id, :name, params[:category_id]), { include_blank: "All Categories" }, class: "border-l-0 border-gray-300 focus:ring-indigo-500 focus:border-indigo-500" %>
+          <%= f.submit "Search", class: "bg-indigo-600 text-white px-4 py-2 rounded-r-md hover:bg-indigo-700 cursor-pointer" %>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="flex space-x-4 mb-6">
+      <%= link_to "All", products_path, class: "px-3 py-1 rounded-full #{params[:on_sale].blank? && params[:new].blank? ? 'bg-indigo-600 text-white' : 'bg-gray-200 text-gray-700'}" %>
+      <%= link_to "On Sale", products_path(on_sale: true), class: "px-3 py-1 rounded-full #{params[:on_sale].present? ? 'bg-indigo-600 text-white' : 'bg-gray-200 text-gray-700'}" %>
+      <%= link_to "New Arrivals", products_path(new: true), class: "px-3 py-1 rounded-full #{params[:new].present? ? 'bg-indigo-600 text-white' : 'bg-gray-200 text-gray-700'}" %>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+      <% @products.each do |product| %>
+        <div class="group relative">
+          <div class="w-full min-h-80 bg-gray-200 aspect-w-1 aspect-h-1 rounded-md overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
+            <% if product.image.attached? %>
+              <%= image_tag product.image, class: "w-full h-full object-center object-cover lg:w-full lg:h-full" %>
+            <% else %>
+              <div class="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">No Image</div>
+            <% end %>
+          </div>
+          <div class="mt-4 flex justify-between">
+            <div>
+              <h3 class="text-sm text-gray-700">
+                <%= link_to product.title, product_path(product) %>
+                <span aria-hidden="true" class="absolute inset-0"></span>
+              </h3>
+              <p class="mt-1 text-sm text-gray-500"><%= product.category.name %></p>
+            </div>
+            <p class="text-sm font-medium text-gray-900"><%= number_to_currency(product.price) %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mt-8">
+      <%= paginate @products %>
+    </div>
+  </div>
+</div>
